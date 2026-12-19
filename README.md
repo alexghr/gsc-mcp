@@ -1,7 +1,7 @@
 # gsc-mcp
 
-Read-only Google Search Console MCP server over Streamable HTTP, designed for
-[Pact](https://forge.alexghr.me/ag/pact) on `trip`.
+Read-only Google Search Console MCP server over Streamable HTTP. Originally designed
+for [Pact](https://github.com/alexghr/pact) but generic enough to be deployed elsewhere.
 
 ## Tools
 
@@ -67,7 +67,7 @@ Flake outputs:
 - `packages.<system>.gsc-mcp` / `packages.<system>.default`
 - `nixosModules.gsc-mcp` / `nixosModules.default`
 
-Or without flakes (matching `ag/alexghr.me`):
+Or without flakes:
 
 - Package: `pkgs.callPackage ./nix/package.nix { }`
 - Module: `import ./nix/module.nix`
@@ -96,7 +96,7 @@ Both `credentialsFile` and `tokenFile` are loaded via systemd `LoadCredential` i
 ```yaml
 mcp:
   gsc:
-    url: https://trip.spotted-gar.ts.net/gsc-mcp/mcp
+    url: https://gsc-mcp.example.com/mcp # change this
     tokenFile: gsc-mcp-token
     allowedTools:
       - '^list_sites$'
