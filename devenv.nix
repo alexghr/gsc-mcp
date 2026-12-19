@@ -1,5 +1,6 @@
 {
   config,
+  pkgs,
   ...
 }:
 {
@@ -35,5 +36,9 @@
         ];
         env.GOTOOLCHAIN = "local";
       };
+  };
+
+  outputs = {
+    gsc-mcp = pkgs.callPackage ./nix/package.nix { };
   };
 }
