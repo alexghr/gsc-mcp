@@ -43,7 +43,7 @@ buildGo127Module {
 
   meta = {
     description = "Read-only Google Search Console MCP server over Streamable HTTP";
-    homepage = "https://forge.alexghr.me/codex/gsc-mcp";
+    homepage = "https://github.com/alexghr/gsc-mcp";
     license = lib.licenses.asl20;
     mainProgram = "gsc-mcp";
   };
