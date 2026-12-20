@@ -39,17 +39,19 @@ CLI flags override environment variables:
 
 `gsc-mcp` accepts either a **Service Account** JSON key or an **OAuth 2.0 `authorized_user`** JSON file in `--credentials-file` / `GSC_CREDENTIALS_FILE`.
 
-### Option A: Service account (recommended for unattended servers)
+### Option A: Service account
+
+> **Note:** Google Search Console has a known issue where adding newly created `@*.iam.gserviceaccount.com` accounts fails with *"Failed to add user: email not found"* ([thread 1](https://support.google.com/webmasters/thread/429020059/unable-to-add-service-account-email-to-google-search-console?hl=en), [thread 2](https://support.google.com/webmasters/thread/429294699/error-email-not-found-when-adding-a-service-account-to-google-search-console?hl=en)). If you hit this and do not have an older service account to reuse, use Option B instead.
 
 1. In Google Cloud Console, enable the **Google Search Console API**.
 2. Create a Service Account and download its JSON key (`"type": "service_account"`).
 3. In Google Search Console → **Settings → Users and permissions → Add user**, add the service account email with **Restricted** permission for each property.
 4. Store the JSON key in `agenix` and point `services.gsc-mcp.credentialsFile` at it.
 
-### Option B: OAuth 2.0 user login (`gsc-mcp login`)
+### Option B: OAuth 2.0 user login (`gsc-mcp login`) (recommended)
 
 1. In Google Cloud Console, enable the **Google Search Console API**, configure the OAuth consent screen, and create an OAuth 2.0 Client ID of type **Desktop app** (downloading `client_secret_....json`).
-   - Note: Google expires refresh tokens after 7 days while an OAuth app is in **Testing** status. Publish the app (or use Option A) for long-lived credentials.
+   - Note: Google expires refresh tokens after 7 days while an OAuth app is in **Testing** status. Fill in the Branding fields and publish the app to **Production** (no Google verification submission is required for `webmasters.readonly`; you click through the unverified-app prompt once during login) for long-lived credentials.
 2. Run the interactive PKCE login helper (works locally or over headless SSH):
 
 ```sh
